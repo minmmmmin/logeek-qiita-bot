@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "logeek-qiita-bot",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-11-01",
+	"observability": {
+		"enabled": true
+	},
+	// 5分ごとに scheduled() を実行
+	"triggers": {
+		"crons": [
+			"*/5 * * * *"
+		]
+	},
+	"kv_namespaces": [
+		{
+			"binding": "NOTIFIED_ARTICLES",
+			// `npx wrangler kv namespace create NOTIFIED_ARTICLES` で発行された id に置き換える
+			"id": "dcf73739144640849569eb90004e78b3",
+			"remote": true
+		}
+	]
+}
